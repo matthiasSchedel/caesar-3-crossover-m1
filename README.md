@@ -53,6 +53,27 @@ For autonomous command-line runs on this machine, CrossOver was also copied to
 launcher prefers that known-good runtime when present and falls back to the
 normal `/Applications/CrossOver.app`.
 
+## Fullscreen / native resolution
+
+Caesar III renders through cnc-ddraw. Configure cnc-ddraw to own fullscreen
+scaling instead of showing the original 800x600-era surface in a small macOS
+window:
+
+```sh
+./scripts/configure-fullscreen.sh
+```
+
+Defaults match the documented bottle layout:
+
+```text
+~/Library/Application Support/CrossOver/Bottles/caesar3-cx/drive_c/Games/Caesar3Demo/ddraw.ini
+```
+
+Override `BOTTLE`, `GAME_DIR`, or `DDRAW_INI` if your install differs. The
+script sets `windowed=false`, `border=false`, `maintas=true`, `boxing=true`,
+`renderer=opengl`, and `width=0 height=0`. The display size is then auto-
+detected by cnc-ddraw while the original artwork keeps its aspect ratio.
+
 ## App Launcher
 
 This repo includes a double-click macOS launcher:
