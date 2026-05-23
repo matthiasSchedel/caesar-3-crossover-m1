@@ -85,6 +85,38 @@ ad-hoc signs the bundle.
 | Full game | The recorded run used demo files, not a full retail install. |
 | macOS coverage | Only macOS 15.6.1 Sequoia on Apple Silicon was tested. |
 
+## HD / Modern Resolution Path
+
+The CrossOver + cnc-ddraw recipe above stays as v1. For better resolution and a
+native macOS path, use the Caesar III engine reimplementations:
+
+| Engine | Best for | Verified upstream status |
+|---|---|---|
+| Julius | Vanilla-faithful Caesar III with modern display/UI improvements. | Latest `v1.8.0` ships `julius-1.8.0-mac.dmg`; inspected binary is universal `x86_64` + `arm64`. |
+| Augustus | More modernized Caesar III with gameplay/QoL changes on top of Julius. | Latest `v4.0.0` ships `augustus-4.0.0-mac.dmg`; inspected binary is universal `x86_64` + `arm64`. |
+
+Both require original Caesar III data. Neither project redistributes game
+assets. After installing the `.app`, launch it and point it at the same Caesar
+III folder used by the v1 CrossOver recipe, or copy the app into that data
+folder.
+
+Useful upstream links:
+
+- Julius: <https://github.com/bvschaik/julius>
+- Augustus: <https://github.com/Keriew/augustus>
+- Julius latest release: <https://github.com/bvschaik/julius/releases/latest>
+- Augustus latest release: <https://github.com/Keriew/augustus/releases/latest>
+
+Automated installer:
+
+```sh
+./scripts/hd-setup.sh
+```
+
+The script downloads the official macOS DMGs, verifies that the packaged
+binaries include `arm64`, and copies `julius.app` / `augustus.app` into
+`~/Applications`. It does not copy or modify Caesar III game data.
+
 ## License
 
 MIT for scripts and documentation. This repo does not redistribute Caesar III,
